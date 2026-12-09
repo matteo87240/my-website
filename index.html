@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mattéo Chatenet · Ingénieur cybersécurité &amp; IA</title>
-<meta name="description" content="Portfolio de Mattéo Chatenet, élève ingénieur informatique en alternance : cybersécurité, intelligence artificielle, infrastructure et développement.">
-<meta property="og:title" content="Mattéo Chatenet · Ingénieur cybersécurité & IA">
+<title>Mattéo Chatenet · Ingénieur &amp; manager · Cyber &amp; IA</title>
+<meta name="description" content="Portfolio de Mattéo Chatenet, élève ingénieur informatique en alternance et étudiant en Master Management : un profil technique (cybersécurité, IA, infrastructure) qui se destine au management d'équipes.">
+<meta property="og:title" content="Mattéo Chatenet · Ingénieur & manager · Cyber & IA">
 <meta property="og:description" content="Portfolio 3D : solutions IA, cybersécurité, sites web, bots et modding.">
 <meta name="theme-color" content="#05080d">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -20,7 +20,7 @@
    PICTURE: la cour (auvent pyramidal à lumières en losange, façade à facettes, arbres, porte éclairée, cascade) et la sculpture de particules.
    COLOUR : nuit bleu acier, blanc d'eau, une seule touche chaude : la porte.
    TYPE   : Saira Condensed fine pour les noms, Manrope légère pour les phrases, IBM Plex Mono pour le HUD. */
-:root{--void:#05080d;--moon:#e8eef7;--dim:rgba(232,238,247,.55);--faint:rgba(232,238,247,.2);--ice:#a9c6ff;
+:root{--void:#05080d;--moon:#e8eef7;--dim:rgba(232,238,247,.74);--faint:rgba(232,238,247,.32);--ice:#a9c6ff;
   --hud:"IBM Plex Mono",ui-monospace,Menlo,monospace;--thin:"Manrope","Helvetica Neue",Arial,sans-serif;--cond:"Saira Condensed","Arial Narrow",sans-serif;
   --pad:clamp(18px,3vw,44px);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -43,13 +43,17 @@ button{background:none;border:0;padding:0;cursor:pointer}
   padding:calc(env(safe-area-inset-top,0px) + 24px) max(var(--pad),env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(var(--pad),env(safe-area-inset-left,0px));
   transition:opacity 1s ease}
 .ui>*{pointer-events:auto}
+.ui .hud,.label,.idx{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.65)}
+.ui::before,.ui::after{content:"";position:fixed;left:0;right:0;pointer-events:none;z-index:-1}
+.ui::before{top:0;height:130px;background:linear-gradient(rgba(5,8,13,.7),rgba(5,8,13,0))}
+.ui::after{bottom:0;height:120px;background:linear-gradient(rgba(5,8,13,0),rgba(5,8,13,.65))}
 body.intro .ui{opacity:0}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:16px}
 .bar .mid{color:var(--dim);text-align:center}
 .bar .mid b{color:var(--moon);font-weight:400}
 .nav{justify-self:end;display:flex;gap:22px}
 .nav button{color:var(--dim);transition:color .3s}
-.nav button:hover,.nav button[aria-current="true"]{color:var(--moon)}
+.nav button:hover,.nav button[aria-current="true"]{color:var(--moon);opacity:1}
 .idx{position:absolute;left:max(var(--pad),env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 70px);display:grid;gap:7px;list-style:none;margin:0;padding:0}
 .idx .t{color:var(--faint);margin-bottom:4px}
 .idx button{color:var(--dim);display:flex;gap:9px;align-items:center;padding:3px 0;transition:color .3s}
@@ -72,7 +76,8 @@ body.intro .ui{opacity:0}
 .ticks i{width:22px;height:2px;background:var(--faint);display:block;transition:background .3s}
 .ticks i.on{background:var(--moon)}
 .label,.idx{transition:opacity .5s}
-body.away .label,body.away .idx{opacity:0;pointer-events:none}
+body.away .label,body.away .idx,body.away .foot{opacity:0;pointer-events:none}
+.foot{transition:opacity .5s}
 @media(max-width:700px){
   .bar{grid-template-columns:1fr auto}.bar .mid{display:none}
   .nav{gap:14px}
@@ -82,6 +87,11 @@ body.away .label,body.away .idx{opacity:0;pointer-events:none}
   .label{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);left:max(var(--pad),env(safe-area-inset-left,0px));width:auto}
   .label h1{font-size:40px}
   .hint{display:none}
+  .ui::after{height:62%;background:linear-gradient(rgba(5,8,13,0),rgba(5,8,13,.6) 35%,rgba(5,8,13,.9))}
+  .label .k,.label .s{color:var(--moon);opacity:.86}
+  .bar .lbl{display:none}
+  .nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}
+  .nav button{font-size:10.5px;color:var(--moon);opacity:.82}
 }
 </style>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -89,9 +99,11 @@ body.away .label,body.away .idx{opacity:0;pointer-events:none}
 
 <div class="ui">
   <div class="bar">
-    <button class="hud" data-view="home" type="button" style="justify-self:start"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 8 56 32 32 56 8 32Z" fill="none" stroke="#e8eef7" stroke-width="3.2" stroke-linejoin="round"/><circle cx="32" cy="32" r="13" fill="none" stroke="#a9c6ff" stroke-opacity=".45" stroke-width="2"/><circle cx="32" cy="32" r="7" fill="#e8eef7"/></svg>[ Index ]</button>
-    <div class="mid hud"><b>Mattéo Chatenet</b> · Ingénieur informatique</div>
+    <button class="hud" data-view="home" type="button" style="justify-self:start" aria-label="Index des projets"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 8 56 32 32 56 8 32Z" fill="none" stroke="#e8eef7" stroke-width="3.2" stroke-linejoin="round"/><circle cx="32" cy="32" r="13" fill="none" stroke="#a9c6ff" stroke-opacity=".45" stroke-width="2"/><circle cx="32" cy="32" r="7" fill="#e8eef7"/></svg><span class="lbl">[ Index ]</span></button>
+    <div class="mid hud"><b>Mattéo Chatenet</b> · Ingénieur &amp; manager</div>
     <nav class="nav hud" aria-label="Navigation">
+      <button id="goHome" type="button">Accueil</button>
+      <button data-view="home" type="button" id="navIdx">Index</button>
       <button data-view="about" type="button">À propos</button>
       <button data-view="contact" type="button">Me contacter</button>
     </nav>
@@ -110,11 +122,29 @@ body.away .label,body.away .idx{opacity:0;pointer-events:none}
 </div>
 
 <style>
-.panel{position:fixed;inset:0;z-index:5;display:grid;align-items:center;overflow-y:auto;
-  padding:calc(env(safe-area-inset-top,0px) + 86px) max(var(--pad),env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) max(var(--pad),env(safe-area-inset-left,0px));
+.panel{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 62px) 0 0 0;z-index:5;display:grid;align-items:start;overflow-y:auto;scroll-behavior:smooth;
+  -webkit-mask-image:linear-gradient(transparent,#000 26px);mask-image:linear-gradient(transparent,#000 26px);
+  padding:28px max(var(--pad),env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) max(var(--pad),env(safe-area-inset-left,0px));
   opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
 .panel.open{opacity:1;visibility:visible}
-.panel{pointer-events:none}.panel .in{pointer-events:auto}
+.panel{pointer-events:none}.panel .in{pointer-events:auto;margin-block:auto}
+.morebtn{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--faint);padding:11px 16px;margin:0 10px 12px 0;transition:background .3s,color .3s,border-color .3s}
+.morebtn:hover{background:var(--moon);color:var(--void);border-color:var(--moon)}
+.more{margin-top:46px;padding-top:26px;border-top:1px solid var(--faint);display:grid;gap:26px}
+.more h3{margin:0 0 8px;font:300 22px/1.25 var(--thin);color:var(--moon)}
+.more p{margin:0;color:var(--dim);font-size:16px;max-width:60ch}
+.more ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--dim)}
+.more li{padding-left:18px;position:relative;max-width:60ch}
+.more li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border:1px solid var(--ice);transform:rotate(45deg)}
+.more .mg{border-left:1px solid var(--ice);padding-left:16px}
+.more .mg h3{color:var(--ice)}
+.tl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}
+.tl dt{color:var(--ice);font-family:var(--hud);font-size:11px;letter-spacing:.08em;white-space:nowrap;padding-top:3px}
+.tl dd{margin:0;color:var(--dim)}
+.tl dd b{color:var(--moon);font-weight:500}
+.scale{display:flex;gap:10px;align-items:flex-end;margin:6px 0 18px}
+.scale span{display:grid;justify-items:center;gap:6px;color:var(--dim)}
+.scale i{display:block;background:var(--ice);opacity:.85;width:10px;border-radius:1px}
 .back{color:var(--dim);margin-bottom:24px;display:inline-block}
 .back:hover{color:var(--moon)}
 .panel h2{margin:10px 0 18px;font:200 clamp(34px,4.4vw,62px)/1.03 var(--thin);letter-spacing:-.02em;text-wrap:balance}
@@ -127,7 +157,7 @@ dl.meta{margin:26px 0 22px;display:grid;grid-template-columns:auto 1fr;gap:8px 2
 dl.meta dd{margin:0;color:var(--moon)}
 .cta{display:inline-block;border:1px solid var(--moon);padding:11px 16px;background:var(--moon);color:var(--void)}
 #pAbout{background:linear-gradient(270deg,rgba(5,8,13,.92) 0%,rgba(5,8,13,.72) 45%,rgba(5,8,13,0) 75%);justify-items:end}
-#pAbout .in{width:min(500px,100%)}
+#pAbout .in{width:min(540px,100%)}
 .goal{border-left:1px solid var(--ice);padding-left:14px;color:var(--moon)!important}
 .stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin:0;padding:14px 0 0;list-style:none;border-top:1px solid var(--faint);color:var(--dim)}
 .stack li::before{content:"· ";color:var(--ice)}
@@ -136,7 +166,7 @@ dl.meta dd{margin:0;color:var(--moon)}
 .links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
 .links a{text-decoration:none;border:1px solid var(--faint);padding:12px 18px;transition:background .3s,color .3s}
 .links a:hover{background:var(--moon);color:var(--void)}
-@media(max-width:700px){#pDetail,#pAbout{background:linear-gradient(0deg,rgba(5,8,13,.95) 55%,rgba(5,8,13,.2));align-items:end}}
+@media(max-width:700px){#pDetail,#pAbout{background:rgba(5,8,13,.9)}.panel p,.more p,.more li{color:rgba(232,238,247,.86)}}
 </style>
 <section class="panel" id="pDetail" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="in">
   <button class="back hud" data-view="home" type="button">← Retour à l'index</button>
@@ -144,21 +174,37 @@ dl.meta dd{margin:0;color:var(--moon)}
   <h2 id="dTitle"></h2><p id="dDesc"></p>
   <div class="tags hud" id="dTags"></div>
   <dl class="meta hud" id="dMeta"></dl>
-  <button class="cta hud" data-view="contact" type="button">Un projet comme celui-ci ? Me contacter</button>
+  <button class="morebtn hud" type="button" data-more="dMore">Plus d'informations ↓</button><button class="cta hud" data-view="contact" type="button">Me contacter</button>
+  <div class="more" id="dMore"></div>
 </div></section>
 
 <section class="panel" id="pAbout" role="dialog" aria-modal="true" aria-labelledby="aTitle"><div class="in">
   <button class="back hud" data-view="home" type="button">← Retour à l'index</button>
   <div class="hud" style="color:var(--dim)">À propos · Limoges</div>
-  <h2 id="aTitle">Infrastructure, cybersécurité et intelligence artificielle.</h2>
+  <h2 id="aTitle">Un ingénieur technique qui se forme au management.</h2>
   <p>Élève ingénieur informatique à 3iL, en alternance au service Infrastructure de Limoges Métropole, et en Master Management et administration des entreprises à l'IAE de Limoges. J'administre des systèmes et des réseaux, et je travaille sur des projets d'innovation autour de l'IA.</p>
-  <p class="goal">Mon objectif : piloter des équipes à la croisée de l'IA et de la cybersécurité.</p>
+  <p class="goal">Mon objectif : diriger des équipes à la croisée de l'IA et de la cybersécurité, en m'appuyant sur ma pratique technique.</p>
+  <button class="morebtn hud" type="button" data-more="aMore">Plus d'informations ↓</button><button class="morebtn hud" type="button" id="aToMgmt">Mon projet management →</button>
   <ul class="stack hud">
     <li>Linux · Windows</li><li>Active Directory</li><li>Docker · Proxmox · Hyper-V</li><li>Zabbix</li>
     <li>Python · C++ · C#</li><li>Java · Lua · JavaScript</li><li>Agents IA</li><li>Root-Me · PortSwigger</li>
   </ul>
+  <div class="more" id="aMore">
+    <div><h3>Formation</h3><dl class="tl">
+      <dt>2023 – 2028</dt><dd><b>Diplôme d'ingénieur informatique</b>, 3iL Ingénieurs, Limoges. Cycle préparatoire intégré, puis cycle ingénieur en alternance depuis 2025.</dd>
+      <dt>2026 – 2028</dt><dd><b>Master Management et administration des entreprises</b> (Bac+5), IAE Limoges, en parallèle du cursus ingénieur.</dd>
+      <dt>2022 – 2023</dt><dd><b>Prépa TSI</b>, Lycée Georges Cabanis, Brive.</dd>
+      <dt>2022</dt><dd><b>Baccalauréat STI2D</b>, Lycée Raoul Dautry, Limoges.</dd></dl></div>
+    <div><h3>Expérience</h3><dl class="tl">
+      <dt>Depuis 2025</dt><dd><b>Alternant ingénieur</b>, Limoges Métropole, service Infrastructure : administration systèmes et réseaux, projet d'IA interne.</dd>
+      <dt>Mai 2025</dt><dd><b>Stage</b> dans le même service.</dd>
+      <dt>Été 2024</dt><dd><b>Infrastructure et réseau</b> : supervision Zabbix, optimisation HostMonitor, outils de gestion de tâches.</dd>
+      <dt>Juillet 2023</dt><dd><b>Centre de service</b> : postes, comptes Active Directory, Microsoft 365, migration de switchs.</dd>
+      <dt>Depuis 2023</dt><dd><b>Ambassadeur 3iL</b> : promotion de l'école auprès des futurs étudiants.</dd>
+      <dt>2020</dt><dd><b>Encadrant bénévole</b>, école de badminton d'Ambazac.</dd></dl></div>
+    <div><h3>En dehors</h3><p>Badminton, escalade et un projet de création d'entreprise. Entraînement cyber régulier et veille sur l'IA.</p></div>
+  </div>
 </div></section>
-
 <section class="panel" id="pContact" role="dialog" aria-modal="true" aria-labelledby="cTitle"><div class="in">
   <div class="hud" style="color:var(--dim)">Contact</div>
   <h2 id="cTitle">Un projet en tête ?</h2>
@@ -183,7 +229,10 @@ dl.meta dd{margin:0;color:var(--moon)}
 #splash.gone{opacity:0;visibility:hidden;pointer-events:none}
 #splash .k{color:var(--dim)}
 #splash h2{margin:18px 0 12px;font:200 clamp(46px,9vw,132px)/.9 var(--cond);text-transform:uppercase;letter-spacing:.05em;text-shadow:0 4px 40px rgba(0,0,0,.5)}
-#splash p{margin:0;color:var(--dim)}
+#splash p{margin:0;color:var(--moon);opacity:.85}
+#splash .k{color:var(--moon);opacity:.75}
+.mglink{display:block;margin:22px auto 0;color:var(--ice);border-bottom:1px solid rgba(169,198,255,.5);padding-bottom:3px;opacity:0;transition:opacity 1s ease 1.3s}
+#splash.ready .mglink{opacity:1}
 .enter{margin-top:48px;display:inline-grid;justify-items:center;gap:16px;color:var(--moon);opacity:0;transform:translateY(10px);transition:opacity 1s ease .9s,transform 1s ease .9s}
 #splash.ready .enter{opacity:1;transform:none}
 .enter .ring{width:76px;height:76px;border-radius:50%;border:1px solid var(--faint);position:relative;display:grid;place-items:center;transition:border-color .3s,transform .4s}
@@ -204,11 +253,11 @@ dl.meta dd{margin:0;color:var(--moon)}
   <div>
     <div class="k hud">[ Portfolio · 2026 ]</div>
     <h2 id="tName">Mattéo Chatenet</h2>
-    <p class="hud">Infrastructure · Cybersécurité · IA</p>
+    <p class="hud">Ingénieur informatique · Management · Cybersécurité &amp; IA</p>
     <button class="enter hud" id="enter" type="button"><span class="ring"><i></i></span><span id="enterHint">Cliquer pour entrer<small>ou appuyer sur Entrée</small></span></button>
   </div>
   <span class="corner t l hud"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 8 56 32 32 56 8 32Z" fill="none" stroke="#e8eef7" stroke-width="3.2" stroke-linejoin="round"/><circle cx="32" cy="32" r="13" fill="none" stroke="#a9c6ff" stroke-opacity=".45" stroke-width="2"/><circle cx="32" cy="32" r="7" fill="#e8eef7"/></svg>MCLUNAR</span>
-  <span class="corner l hud">Limoges · Ingénieur informatique</span>
+  <span class="corner l hud">Limoges · Ingénieur &amp; futur manager</span>
   <span class="corner r hud">Scène 3D modélisée dans Blender</span>
 </div>
 <div id="loader"><div><div class="ring"></div><p class="hud" id="load">Chargement de la scène 000%</p></div></div>
@@ -226,16 +275,39 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 const PROJECTS=[
  {name:'Solutions IA',sub:'IA appliquée · En cours',shape:'sphere',title:'Des assistants IA qui répondent, guident et automatisent.',
   desc:"Agents téléphoniques pour l'accueil ou l'assistance interne, chatbots qui répondent aux questions des équipes, et automatisation des tâches répétitives.",
-  tags:['Agents vocaux','Chatbots','Automatisation'],meta:[['Domaine','Intelligence artificielle'],['Statut','En cours'],['Cadre','Alternance et projets perso']]},
+  tags:['Agents vocaux','Chatbots','Automatisation'],meta:[['Domaine','Intelligence artificielle'],['Statut','En cours'],['Cadre','Alternance et projets perso']],
+  more:[{h:'Le besoin',p:"Dans une organisation, beaucoup de demandes sont répétitives : questions sur un outil, accès, procédures, premiers diagnostics. Elles occupent les équipes au lieu des sujets à forte valeur."},
+   {h:'Ce que je conçois',l:["Des agents téléphoniques d'accueil ou d'assistance interne : on appelle, on décrit son problème, l'agent aide à le résoudre ou crée un ticket pour l'équipe technique.","Des chatbots internes qui répondent aux questions des équipes à partir de la documentation.","L'automatisation de tâches répétitives, pour libérer du temps."]},
+   {h:'Ma démarche',p:"Partir des besoins des utilisateurs, cadrer le périmètre, présenter le projet aux décideurs, puis construire par étapes. Je porte actuellement un projet d'IA interne, en phase d'élaboration."},
+   {h:'Côté management',p:"Un projet d'IA, c'est autant de l'humain que de la technique : comprendre les besoins, embarquer les équipes et accompagner le changement. Mon rôle est de piloter le projet, avec une vraie connaissance du terrain technique.",mg:1}]},
  {name:'Cybersécurité',sub:'Sensibilisation · Entraînement',shape:'lock',title:"Comprendre l'attaque pour mieux défendre.",
-  desc:"Actions de sensibilisation aux risques cyber, et entraînement régulier sur Root-Me, PortSwigger Web Security Academy et CryptoHack.",
-  tags:['Sensibilisation','Sécurité web','Cryptographie','OSINT'],meta:[['Domaine','Cybersécurité'],['Statut','En continu'],['Plateformes','Root-Me · PortSwigger · CryptoHack']]},
+  desc:"Création d'un MOOC interne de sensibilisation, actions de sensibilisation aux risques cyber, et entraînement régulier sur Root-Me, PortSwigger Web Security Academy et CryptoHack.",
+  tags:['MOOC interne','Sensibilisation','Sécurité web','Cryptographie','OSINT'],meta:[['Domaine','Cybersécurité'],['Réalisation','MOOC interne de sensibilisation'],['Statut','En continu'],['Plateformes','Root-Me · PortSwigger · CryptoHack']],
+  more:[{h:'Un MOOC interne',p:"J'ai créé un MOOC interne complet de sensibilisation à la cybersécurité : conception des cours, sélection de documents et de ressources externes, organisation du parcours de formation."},
+   {h:'Sensibilisation',p:"J'explique les risques du quotidien, comme l'hameçonnage ou les mots de passe faibles, et les bons réflexes à adopter. L'objectif : que chacun devienne un maillon fort plutôt qu'une faille."},
+   {h:'Entraînement',p:"Je pratique régulièrement sur Root-Me, PortSwigger Web Security Academy et CryptoHack : failles web, cryptographie, exploitation. Comprendre comment on attaque permet de mieux protéger."},
+   {h:'Parcours',l:["MOOC SecNumacadémie de l'ANSSI","Learnathon cybersécurité Cisco","Compétition OSINT Medileak","Nuit de l'Info 2023 et 2024"]},
+   {h:'Côté management',p:"La sécurité repose d'abord sur les personnes : former, convaincre et installer une culture commune fait partie du rôle d'un manager. Le MOOC en est un exemple : organiser la formation de toute une structure, en sachant de quoi on parle.",mg:1}]},
  {name:'Sites web',sub:'Développement web',shape:'lattice',title:"Des sites pensés du design jusqu'à la mise en ligne.",
   desc:"Sites vitrines conçus pour des proches, et ce portfolio en 3D : scène modélisée et éclairée dans Blender, animée avec Three.js.",
-  tags:['Design','Front-end','Blender','WebGL'],meta:[['Domaine','Développement web'],['Statut','En cours'],['Outils','JavaScript · Three.js · Blender']]},
+  tags:['Design','Front-end','Blender','WebGL'],meta:[['Domaine','Développement web'],['Statut','En cours'],['Outils','JavaScript · Three.js · Blender']],
+  more:[{h:'Sites vitrines',p:"Pour des proches : échange sur le besoin, maquette, développement, puis mise en ligne et prise en main."},
+   {h:'Ce portfolio',p:"Une scène 3D modélisée et éclairée dans Blender, animée avec Three.js : sculpture de particules, pluie, cascade et navigation sans scroll."}]},
  {name:'Bots & modding',sub:'Bots · Jeux vidéo · Modding',shape:'knot',title:'Des bots, des scripts et des mods pour les joueurs.',
   desc:"Mods pour jeux vidéo, bots Discord, et scripts dans de nombreux langages : Python, C++, C#, Java, Lua, JavaScript…",
-  tags:['Python','C++','C#','Java','Lua','JavaScript'],meta:[['Domaine','Jeux vidéo et scripts'],['Statut','En cours'],['Langages','Python · C++ · C# · Java · Lua · JS']]},
+  tags:['Python','C++','C#','Java','Lua','JavaScript'],meta:[['Domaine','Jeux vidéo et scripts'],['Statut','En cours'],['Langages','Python · C++ · C# · Java · Lua · JS']],
+  more:[{h:'Bots',p:"Des bots Discord pour animer et outiller des communautés."},
+   {h:'Mods et scripts',p:"Des mods et des scripts pour des jeux vidéo, dans le langage de chaque plateforme : Python, C++, C#, Java, Lua ou JavaScript. Déploiement avec Docker."}]},
+ {name:'Management',sub:"Gestion de projet · Pilotage d'équipe",shape:'team',title:'Diriger des équipes et piloter des projets.',
+  desc:"Dans la plupart de mes projets d'école, je suis chef de projet : j'organise l'équipe, je répartis le travail, je suis le budget et les délais. Je réalise aussi des audits, un rôle d'ingénieur tourné vers le management plus que vers la technique.",
+  tags:['Chef de projet',"Pilotage d'équipe",'Budget','Audit','Comptabilité'],meta:[['Rôle','Chef de projet, environ 3 projets sur 4'],['Compétences','Pilotage · Budget · Audit'],['Objectif','Diriger des équipes de toutes tailles']],
+  more:[{h:'Chef de projet',p:"Dans environ trois projets sur quatre de mon école d'ingénieur, je prends le rôle de chef de projet : fixer les objectifs, répartir les tâches, suivre l'avancement et faire avancer l'équipe ensemble jusqu'au rendu. Par exemple, la conception d'une infrastructure informatique complète."},
+   {h:'Budget et pilotage',p:"Je réalise des études de budget et je suis les coûts et les délais, pour que les choix de l'équipe restent réalistes et tenables."},
+   {h:'Audit',p:"Je mène des audits : analyser l'existant, repérer les risques et les points faibles, puis formuler des recommandations claires pour décider."},
+   {h:'Gestion et organisation',p:"Je me forme aussi à la gestion d'entreprise : comptabilité, organisation, exercices de management en situation."},
+   {h:"Ce que j'ai déjà mis en pratique",l:["Créer un MOOC interne de sensibilisation à la cybersécurité : contenus, ressources et organisation du parcours.","Proposer, présenter et défendre un projet d'IA interne auprès de mon service.","Sensibiliser à la cybersécurité : vulgariser, transmettre et faire adopter de bons réflexes.","Encadrer et entraîner de jeunes joueurs à l'école de badminton d'Ambazac.","Représenter 3iL comme ambassadeur auprès des futurs étudiants."]},
+   {h:'Un manager qui connaît le terrain',p:"Mon expérience technique me permet de comprendre les contraintes de mon équipe, de challenger une estimation et de prendre des décisions réalistes."},
+   {h:'Mon objectif',p:"Diriger des équipes, des plus petites aux plus grandes : donner une direction claire, organiser le travail, accompagner chacun et garantir des résultats fiables.",mg:1}]},
 ];
 
 {
@@ -280,27 +352,38 @@ function fillDetail(i){
   const p=PROJECTS[i];$('#dK').textContent='Projet '+String(i+1).padStart(2,'0')+' · '+p.sub;$('#dTitle').textContent=p.title;$('#dDesc').textContent=p.desc;
   const tg=$('#dTags');tg.innerHTML='';p.tags.forEach(t=>{const s=document.createElement('span');s.textContent=t;tg.append(s)});
   const m=$('#dMeta');m.innerHTML='';p.meta.forEach(([k,v])=>{const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;m.append(dt,dd)});
+  const mo=$('#dMore');mo.innerHTML='';(p.more||[]).forEach(b=>{const d=document.createElement('div');if(b.mg)d.className='mg';const h=document.createElement('h3');h.textContent=b.h;d.append(h);
+    if(b.p){const q=document.createElement('p');q.textContent=b.p;d.append(q)}
+    if(b.l){const u=document.createElement('ul');b.l.forEach(t=>{const li=document.createElement('li');li.textContent=t;u.append(li)});d.append(u)}mo.append(d)});
 }
 function setView(v){
   if(v===view)return;view=v;
   Object.entries(panels).forEach(([k,el])=>el.classList.toggle('open',k===v));
   document.body.classList.toggle('away',v!=='home');
-  document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v?'true':'false'));
+  document.querySelectorAll('.nav button[data-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v&&v!=='home'?'true':'false'));
   if(v==='detail'){fillDetail(cur);decode($('#dTitle'),PROJECTS[cur].title,900)}
-  if(v==='about')decode($('#aTitle'),'Infrastructure, cybersécurité et intelligence artificielle.',900);
   if(v==='contact')decode($('#cTitle'),'Un projet en tête ?',800);
+  if(v==='about')decode($('#aTitle'),'Un ingénieur technique qui se forme au management.',900);
+  if(panels[v])panels[v].scrollTop=0;
   morph(v==='about'?'tree':v==='contact'?'galaxy':PROJECTS[cur].shape);
   const focus=panels[v]&&panels[v].querySelector('.back');if(focus)setTimeout(()=>focus.focus({preventScroll:true}),60);
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+document.querySelectorAll('[data-more]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.more),pn=t.closest('.panel');
+  pn.scrollTo({top:t.getBoundingClientRect().top-pn.getBoundingClientRect().top+pn.scrollTop-90,behavior:reduce?'auto':'smooth'})}));
 $('#lView').addEventListener('click',()=>setView('detail'));
 $('#prev').addEventListener('click',()=>{setView('home');setProject(cur-1)});
 $('#next').addEventListener('click',()=>{setView('home');setProject(cur+1)});
 let lock=0;
 let canEnter=false;
-function enterSite(){if(!canEnter||!document.body.classList.contains('intro'))return;document.body.classList.remove('intro');$('#splash').classList.add('gone');
-  lock=performance.now()+1200;setProject(0);morph('sphere');setTimeout(()=>$('#lView').focus({preventScroll:true}),900)}
-$('#splash').addEventListener('click',enterSite);
+function enterSite(then){if(!canEnter||!document.body.classList.contains('intro'))return;document.body.classList.remove('intro');$('#splash').classList.add('gone');
+  lock=performance.now()+1200;const i=cur<0?0:cur;cur=-1;setProject(i);morph(PROJECTS[i].shape);
+  if(then==='mgmt'){cur=-1;setProject(MG);setTimeout(()=>setView('detail'),900)}else setTimeout(()=>$('#lView').focus({preventScroll:true}),900)}
+const MG=PROJECTS.findIndex(p=>p.shape==='team');
+$('#aToMgmt').addEventListener('click',()=>{setView('home');setProject(MG);setTimeout(()=>setView('detail'),700)});
+function goSplash(){if(document.body.classList.contains('intro'))return;setView('home');document.body.classList.add('intro');$('#splash').classList.remove('gone');morph('galaxy')}
+$('#splash').addEventListener('click',e=>{if(e.target.closest('#toMgmt'))return;enterSite()});
+$('#goHome').addEventListener('click',goSplash);
 function step(d){const now=performance.now();if(document.body.classList.contains('intro')){enterSite();return}if(now<lock)return;lock=now+900;if(view!=='home')setView('home');else setProject(cur+d)}
 addEventListener('wheel',e=>{if(view==='home'&&Math.abs(e.deltaY)>18)step(e.deltaY>0?1:-1)},{passive:true});
 addEventListener('keydown',e=>{
@@ -463,6 +546,12 @@ const SHAPES={
     const d=dir(),r=Math.random()*.09;return[v[(Math.random()*4)|0]+d[0]*r,v[(Math.random()*4)|0]+d[1]*r,v[(Math.random()*4)|0]+d[2]*r]},
   knot(){const t=Math.random()*6.2832,r=Math.cos(3*t)+2,s=.48;const c=[r*Math.cos(2*t)*s,r*Math.sin(2*t)*s,-Math.sin(3*t)*s*1.1];const d=dir(),tr=.17*Math.sqrt(Math.random());return[c[0]+d[0]*tr,c[1]+d[1]*tr,c[2]+d[2]*tr]},
   tree:null,
+  team:(()=>{const nodes=[[0,.25,0,.22]],edges=[];const R1=1.05,R2=2.05;
+    for(let k=0;k<5;k++){const a=k/5*6.2832;nodes.push([Math.cos(a)*R1,.05,Math.sin(a)*R1,.12]);edges.push([0,nodes.length-1])}
+    for(let k=0;k<20;k++){const a=k/20*6.2832+.16;nodes.push([Math.cos(a)*R2,-.35+Math.sin(k*1.7)*.12,Math.sin(a)*R2,.06]);edges.push([1+Math.round(k/4)%5,nodes.length-1])}
+    for(let k=1;k<=5;k++)edges.push([k,k%5+1]);
+    return()=>{if(Math.random()<.42){const n=nodes[Math.random()<.2?0:(Math.random()<.4?1+((Math.random()*5)|0):6+((Math.random()*20)|0))],d=dir(),r=Math.abs(gauss())*n[3]*.6;return[n[0]+d[0]*r,n[1]+d[1]*r,n[2]+d[2]*r]}
+      const e=edges[(Math.random()*edges.length)|0],a=nodes[e[0]],b=nodes[e[1]],t=Math.random();return[a[0]+(b[0]-a[0])*t+gauss()*.012,a[1]+(b[1]-a[1])*t+gauss()*.012,a[2]+(b[2]-a[2])*t+gauss()*.012]}})(),
   galaxy(){const arm=(Math.random()*3)|0,r=Math.pow(Math.random(),.7)*3.1,a=arm*2.094+r*1.7+gauss()*.28/(r+.35);let x=Math.cos(a)*r,z=Math.sin(a)*r,y=gauss()*.07*(1.3-r/3.1);
     if(Math.random()<.08){const d=dir();x=d[0]*.35;y=d[1]*.35;z=d[2]*.35}const c=Math.cos(.55),s=Math.sin(.55);return[x,y*c-z*s,y*s+z*c]}
 };
@@ -554,7 +643,7 @@ function frame(now){
 
   const P=pMat.uniforms;P.uT.value=Math.min(1,P.uT.value+dt/(reduce?.01:morphDur));P.uTime.value=time;
   orb.rotation.y+=dt*(curShape==='galaxy'?.12:curShape==='tree'?.07:.18);
-  orb.rotation.x+=((curShape==='lattice'?.4:curShape==='knot'?.35:0)-orb.rotation.x)*.03;
+  orb.rotation.x+=((curShape==='lattice'?.4:curShape==='knot'?.35:curShape==='team'?.42:0)-orb.rotation.x)*.03;
   orb.position.y=ORB.y+Math.sin(time*.8)*.05;
   sky.visible=false;
 
@@ -571,7 +660,7 @@ function frame(now){
 let started=false;
 function start(){
   if(started)return;started=true;
-  ['rise','sphere','lock','lattice','knot','tree','galaxy'].forEach(shape);
+  ['rise','sphere','lock','lattice','knot','tree','galaxy','team'].forEach(shape);
   requestAnimationFrame(frame);
   loadEl.textContent='Chargement de la scène 100%';
   morph('galaxy');
